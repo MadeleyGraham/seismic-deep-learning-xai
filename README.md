@@ -27,6 +27,27 @@ The core objective is to automate high-precision seismic phase picking and real-
 
 ---
 
+## 📊 Rigorous Evaluation Metrics
+To guarantee statistical precision given the critical class imbalance (seismic events are rare within continuous station noise), the pipeline's performance is evaluated using the following mathematical definitions:
+
+*   **Arrival Time Residuals ($\Delta t$):** The absolute time-domain error measured in seconds between the expert analyst's manual pick ($t_{\text{manual}}$) and the model's temporal inference ($t_{\text{model}}$):
+
+$$
+\Delta t = |t_{\text{manual}} - t_{\text{model}}|
+$$
+
+*   **Robustness Metrics:** The harmonic mean between precision and recall is mapped via the $F_1\text{-Score}$ to ensure high sensitivity without exploding false alarms:
+
+$$
+\text{Precision} = \frac{TP}{TP + FP} \quad , \quad \text{Recall} = \frac{TP}{TP + FN}
+$$
+
+$$
+F_1\text{-Score} = 2 \times \frac{\text{Precision} \times \text{Recall}}{\text{Precision} + \text{Recall}}
+$$
+
+---
+
 ## 📁 Repository Structure
 ```text
 ├── data/                  # Seismic traces pointers (.mseed, .sac) - [Git ignored]
@@ -39,37 +60,3 @@ The core objective is to automate high-precision seismic phase picking and real-
 │   └── train.py           # Training loops, loss computation, and checkpointing
 ├── README.md              # Project documentation
 └── requirements.txt       # Production dependencies
-
-
-### 📊 Rigorous Evaluation Metrics
-
-Para garantizar la precisión estadística ante el desbalance crítico de clases (los sismos son eventos raros dentro del ruido continuo de la estación), el rendimiento del pipeline se evalúa mediante los siguientes modelos matemáticos:
-
-*   **Arrival Time Residuals ($\Delta t$):** El error absoluto en el dominio del tiempo medido en segundos entre el picado manual del analista experto ($t_{\text{manual}}$) y la inferencia temporal del modelo ($t_{\text{model}}$):
-
-$$\Delta t = |t_{\text{manual}} - t_{\text{model}}|$$
-
-*   **Robustness Metrics:** Dado el alto nivel de ruido, se mapea la media armónica entre la precisión y la exhaustividad mediante la métrica $F_1\text{-Score}$:
-
-$$\text{Precision} = \frac{TP}{TP + FP} \quad , \quad \text{Recall} = \frac{TP}{TP + FN}$$
-
-$$F_1\text{-Score} = 2 \times \frac{\text{Precision} \times \text{Recall}}{\text{Precision} + \text{Recall}}$$
-
-```markdown
----
-
-## 🛠️ Tech Stack & Workflow
-*   **Language:** Python 3.10+
-*   **Domain Libraries:** `ObsPy` (Seismological data standard architecture)
-*   **Deep Learning Framework:** `PyTorch` / `TensorFlow`
-*   **Scientific Stack:** `NumPy`, `SciPy`, `Matplotlib`
-*   **Infrastructure:** Distributed computing via Google Colab for GPU-accelerated training; local repository management and code modularization executed via Termux CLI and Pydroid 3.
-
----
-
-## 📈 Current Status & Roadmap
-- [x] Literature review & formal problem definition.
-- [x] Seismic signal preprocessing pipeline implementation for the RCC Station dataset.
-- [ ] Neural network architecture exploration & initial training phases (Current Sprint).
-- [ ] XAI framework integration for model interpretability.
-- [ ] Final evaluation, thesis defense, and publication of results.
