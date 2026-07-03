@@ -26,29 +26,20 @@ This repository contains the research, architecture, and signal processing pipel
 ---
 
 ## 📊 Rigorous Evaluation Metrics
-To guarantee statistical precision given the critical class imbalance (seismic events are rare within continuous station noise), the pipeline's performance is evaluated using the following mathematical definitions:
+To guarantee statistical precision given the critical class imbalance (seismic events are rare within continuous station noise), the pipeline's performance is evaluated using the following definitions:
 
-### Arrival Time Residuals ($\Delta t$)
-The absolute time-domain error measured in seconds between the expert analyst's manual pick ($t_{\text{manual}}$) and the model's temporal inference ($t_{\text{model}}$):
+### Arrival Time Residuals (&Delta;t)
+The absolute time-domain error measured in seconds between the expert analyst's manual pick (t_manual) and the model's temporal inference (t_model):
 
-$$
-\Delta t = |t_{\text{manual}} - t_{\text{model}}|
-$$
+> **&Delta;t = |t_manual - t_model|**
 
 ### Robustness Metrics
-The harmonic mean between precision and recall is mapped via the $F_1\text{-Score}$ to ensure high sensitivity without exploding false alarms.
+The harmonic mean between precision and recall is mapped via the F1-Score to ensure high sensitivity without exploding false alarms.
 
-**Precision and Recall:**
+*   **Precision** = TP / (TP + FP)
+*   **Recall** = TP / (TP + FN)
 
-$$
-\text{Precision} = \frac{TP}{TP + FP} \quad , \quad \text{Recall} = \frac{TP}{TP + FN}
-$$
-
-**F1-Score:**
-
-$$
-F_1\text{-Score} = 2 \times \frac{\text{Precision} \times \text{Recall}}{\text{Precision} + \text{Recall}}
-$$
+> **F1-Score = 2 &times; (Precision &times; Recall) / (Precision + Recall)**
 
 ---
 
